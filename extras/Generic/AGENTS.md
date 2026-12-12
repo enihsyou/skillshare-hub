@@ -87,18 +87,18 @@ When building user interfaces, avoid unnecessary secondary labels and descriptio
 
 PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
+需要操作浏览器时，优先使用 T3 Code 自带的 `preview_*` 工具，其次使用 Ego Browser，禁止采用 Playwright 等其他手段。
+
 独立任务优先委派子代理，主代理同时推进其他不重叠的工作，避免空等、重复工作和修改冲突。根据任务的推理难度、影响范围和风险选择模型：文件定位、代码检索、信息提取和格式调整等简单任务使用 Luna；功能开发、常规 Bug 修复、测试编写和代码审查等普通任务使用 Terra；架构设计、跨模块重构、疑难排查和复杂逻辑推理等复杂任务使用 Sol。子代理的模型等级不得高于主代理，超出时降至主代理同级，用户明确指定的除外。
 
-## Git 提交与推送
+## Git 提交
 
-根代理直接委派 Git 提交和推送；子代理自己完成任务，不再委派。
+任务需要 Git 提交时，由负责改动的代理直接使用 `ai-commit` 技能，在同一次任务中完成实现、验证和本地提交，并报告提交 SHA 和范围。单独的提交请求由当前代理直接使用该技能处理。
 
-状态检查、`git diff`、差异分析、提交信息生成和结果核对均由执行代理独立完成；主代理不预先执行或重复这些操作。
+## Git 推送
 
-T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 MiniMax Flash 系列模型，再通过 `delegate_task` 委派；其他环境使用原生 `git-commit` Agent。指定 provider/model 不可用时报告受阻，不自行替换。
+用户明确要求推送时，由根代理委派执行代理使用 `ai-push` 技能，并提供仓库绝对路径、目标远程和分支及待推送的提交范围。在 T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 MiniMax Flash 系列模型，再通过 `delegate_task` 委派。其他环境使用原生 `git-commit` Agent。指定的 provider 或模型不可用时，报告具体阻碍。
 
-委派任务一次给齐仓库绝对路径、提交范围、根代理自己的模型名称、用户提供的提交信息、当前会话总结及是否允许推送。执行代理负责完整流程。
+## 网络搜索
 
-## 给 Claude Code 看
-
-使用 MCP 提供的搜索工具，不使用自带的 `WebSearch`，用多个搜索引擎交叉验证，引擎无法使用就换一个，并告知用户
+使用 MCP 提供的搜索工具，用多个搜索引擎交叉验证；遇到搜索限制或引擎不可用时，优先自动尝试同一引擎的 Paid 通道，仍不可用再切换到其他引擎并告知用户
