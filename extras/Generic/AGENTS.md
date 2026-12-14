@@ -89,7 +89,7 @@ PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
 需要操作浏览器时，交给 Terra 模型，优先使用 T3 Code 自带的 `preview_*` 工具，其次使用 Ego Browser，禁止采用 Playwright 等其他手段。
 
-独立任务优先委派子代理，主代理同时推进其他不重叠的工作，避免空等、重复工作和修改冲突。代码编写交给不低于主模型等级的模型，用户明确指定的除外。
+独立任务优先委派子代理，主代理同时推进其他不重叠的工作，避免空等、重复工作和修改冲突。子代理的模型等级不得高于主代理，超出时降至主代理同级，用户明确指定的除外。
 
 ## Git 提交
 
@@ -97,7 +97,7 @@ PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
 ## Git 推送
 
-用户明确要求推送时，由根代理委派执行代理使用 `ai-push` 技能，并提供仓库绝对路径、目标远程和分支及待推送的提交范围。在 T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 MiniMax Flash 系列模型，再通过 `delegate_task` 委派。其他环境使用原生 `git-commit` Agent。指定的 provider 或模型不可用时，报告具体阻碍。
+用户明确要求推送时，由根代理委派执行代理使用 `ai-push` 技能，并提供仓库绝对路径、目标远程和分支及待推送的提交范围。在 T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 deepseek flash 系列模型，再通过 `delegate_task` 委派。其他环境使用原生 `git-commit` Agent。指定的 provider 或模型不可用时，报告具体阻碍。
 
 ## 网络搜索
 
