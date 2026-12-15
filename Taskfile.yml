@@ -1,0 +1,15 @@
+version: "3"
+
+tasks:
+  vendor-check:
+    desc: Show vendored skills with upstream updates available
+    cmds:
+      - skillshare check --all
+
+  vendor-update:
+    desc: Update vendored skills from upstream, sync targets, and push this repository
+    cmds:
+      - skillshare update --all --dry-run --diff
+      - skillshare update --all --diff
+      - skillshare sync --all -g
+      - skillshare push -m "Update vendored skills" --pull
