@@ -11,5 +11,53 @@ tasks:
     cmds:
       - skillshare update --all --dry-run --diff
       - skillshare update --all --diff
+      - task: update-lark
       - skillshare sync --all -g
       - skillshare push -m "Update vendored skills" --pull
+
+  update-lark:
+    silent: true
+    desc: Refresh the single Lark skill from larksuite/cli
+    cmds:
+      - |
+        uv run --no-project python - <<'PY'
+        from pathlib import Path
+        import re
+        import shutil
+        import subprocess
+        import tempfile
+
+        target = Path("skills/lark")
+        url = "https://github.com/larksuite/cli"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "cli"
+            subprocess.run(["git", "clone", "--quiet", "--depth=1", "--sparse", "--filter=blob:none", url, repo], check=True)
+            subprocess.run(["git", "sparse-checkout", "set", "skills"], cwd=repo, check=True)
+            rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            source = repo / "skills"
+            routes = (target / "SKILL.md").read_text(encoding="utf8")
+            modules = {p.parent.name[5:] for p in source.glob("lark-*/SKILL.md")}
+            rows = routes.split("| --- | --- |")[-1].splitlines()
+            listed = {m.strip() for row in rows if row.startswith("| ") for m in row.split("|")[2].split("/")}
+            if not modules or modules != listed:
+                raise SystemExit(f"Update the Lark routing table for: {sorted(modules ^ listed)}")
+
+            # Codex discovers nested SKILL.md files. Keep Skill Maker's template filenames intact.
+            for path in source.rglob("*.md"):
+                text = path.read_text(encoding="utf8")
+                if path.relative_to(source).parts[0] == "lark-skill-maker":
+                    text = re.sub(r"(lark-[a-z-]+/)SKILL[.]md", r"\1guide.md", text)
+                else:
+                    text = text.replace("SKILL.md", "guide.md")
+                path.write_text(text, encoding="utf8", newline="\n")
+            for path in source.glob("*/SKILL.md"):
+                path.rename(path.with_name("guide.md"))
+
+            refs = target / "references"
+            if refs.exists():
+                shutil.rmtree(refs)
+            shutil.copytree(source, refs)
+            shutil.copyfile(repo / "LICENSE", target / "LICENSE")
+            (target / "UPSTREAM").write_text(f"{url}/tree/{rev}/skills\n", encoding="utf8")
+            print(f"Lark {rev[:12]}: {len(modules)} modules")
+        PY
