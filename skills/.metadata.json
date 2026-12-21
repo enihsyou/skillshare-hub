@@ -35,26 +35,6 @@
         "SKILL.md": "sha256:7ed50736f6954da4cd73f9b7a5b1f004ae12c31ba437f78c160c40ceecf84f8f"
       }
     },
-    "gh-apps": {
-      "source": "https://github.com/fairchild/dotclaude.git/skills/gh-apps",
-      "type": "github-subdir",
-      "installed_at": "2026-12-15T16:33:47.343341+08:00",
-      "repo_url": "https://github.com/fairchild/dotclaude.git",
-      "subdir": "skills/gh-apps",
-      "version": "4a87b7f",
-      "tree_hash": "8c37b4162affa1ca009c86257347d2777351ec03",
-      "commit": "4a87b7f59c44a1fe66b22268c783a3cb5c7ab19e",
-      "file_hashes": {
-        "README.md": "sha256:3bc1f44136ee30e609c015e30a546e6e8c00d3deb7a7fe1497907628b6d11540",
-        "SKILL.md": "sha256:da9093d0c49662f7c93227886ab518a9bcefcd4eb0c72c4409cea46b34085b7b",
-        "references/api-endpoints.md": "sha256:f7f29088b22aea03e5c224f70b133b11ed54b05eceb5ba1a33b01dbdb86403b8",
-        "references/identity-and-approvals.md": "sha256:19b03bf1f5ef9637d98a9e255dd20cb65b6c73b5592b0953116506ead1de0ab0",
-        "references/manifest-schema.md": "sha256:dcec5061f36f2f9f452e2d112d2d200e78539438d910a862c763f0a3b2171c1f",
-        "references/permissions-guide.md": "sha256:98abf97e4ac6eba61a59b30eb8d81f61747de451703c0bfde5d563e1401a1442",
-        "scripts/gh-apps.py": "sha256:8873b96e1c5040d65d4a0fdf6424fd9a366c04891fe8ad7bafdd804adfb7b067",
-        "scripts/test_gh_apps.py": "sha256:1b205de62b0b66d1e0d0a0cac719bf6f13d01b8da723b23ddf50e778f5bc278a"
-      }
-    },
     "humanizer-zh": {
       "source": "https://github.com/op7418/humanizer-zh",
       "type": "github",
