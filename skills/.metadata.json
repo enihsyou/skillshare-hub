@@ -27,6 +27,19 @@
         "SKILL.md": "sha256:5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6"
       }
     },
+    "better-microcopy": {
+      "source": "https://github.com/rileycx/better-microcopy/skills/better-microcopy",
+      "type": "github-subdir",
+      "installed_at": "2026-12-30T19:36:33.7384353+08:00",
+      "repo_url": "https://github.com/rileycx/better-microcopy.git",
+      "subdir": "skills/better-microcopy",
+      "version": "f9b2acd",
+      "tree_hash": "484f13147cf2f48733a7723e8a9f5d4c484e76c8",
+      "commit": "f9b2acd00367720aee73ebc77cc2619f1fd75f0e",
+      "file_hashes": {
+        "SKILL.md": "sha256:16f56e752bce7c3738a6a3dff9001f84ee7c02b9d15abc544671c84004e56db9"
+      }
+    },
     "blast-radius": {
       "source": "github.com/cursor/plugins/pstack/skills/blast-radius",
       "type": "github-subdir",
@@ -51,6 +64,21 @@
       "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
       "file_hashes": {
         "SKILL.md": "sha256:e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba"
+      }
+    },
+    "design-words": {
+      "source": "https://github.com/ahmed-dev25/skills/tree/main/design-words",
+      "type": "github-subdir",
+      "branch": "main",
+      "installed_at": "2026-12-30T19:45:48.6587036+08:00",
+      "repo_url": "https://github.com/ahmed-dev25/skills.git",
+      "subdir": "design-words",
+      "version": "707ebd4",
+      "tree_hash": "695d98c0766af9c9156b07d184c99f3aad17512d",
+      "commit": "707ebd4edba3d1da1bbd5ea340f90167df445f9c",
+      "file_hashes": {
+        "README.md": "sha256:0698e891242b8dd16dabd1ef1a6daab8ce6952efb6dc34a0525a519fda40e0f6",
+        "SKILL.md": "sha256:c3ad41e5742f0e795f5e6bebe1d7ebf367a44cd364481b8660eb3a716e33f240"
       }
     },
     "ego-browser": {
@@ -615,6 +643,19 @@
         "third_party/tailscale/skills/tailscale-setup",
         "third_party/x-money/skills/x-money-guide",
         "third_party/x/skills/x-api-mcp-guide"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/rileycx/better-microcopy.git",
+      "skills": [
+        "skills/better-microcopy"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/ahmed-dev25/skills.git",
+      "branch": "main",
+      "skills": [
+        "design-words"
       ]
     }
   ]
